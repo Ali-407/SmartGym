@@ -1,0 +1,151 @@
+<div *ngIf="inBodyData; else loadingTemplate">
+
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="form-wrapper">
+    <div class="card">
+
+      <h3 class="sub">This helps the AI customize your full training & meal plan.</h3>
+
+      <!-- 📋 Additional Info (Editable) -->
+      <h3 class="section-title">
+        <span class="section-icon">📋</span> Additional Info
+      </h3>
+      <p class="section-note">These fields are not in the scan. Fill them in or keep the defaults.</p>
+      <div class="grid-3">
+
+        <div class="input-group">
+          <label>Age (yrs)</label>
+          <div class="stepper">
+            <button class="stepper-btn" (click)="decrement('age', 10, 100)">−</button>
+            <span class="stepper-value">{{ editableData.age }}</span>
+            <button class="stepper-btn" (click)="increment('age', 10, 100)">+</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Gender</label>
+          <select class="data-input" [(ngModel)]="editableData.gender">
+            <option value="male">male</option>
+            <option value="female">female</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Activity Level</label>
+          <select class="data-input" [(ngModel)]="editableData.activityLevel">
+            <option value="sedentary">sedentary</option>
+            <option value="light">light</option>
+            <option value="moderate">moderate</option>
+            <option value="active">active</option>
+            <option value="very_active">very active</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Training days/week</label>
+          <div class="stepper">
+            <button class="stepper-btn" (click)="decrement('trainingDays', 1, 7)">−</button>
+            <span class="stepper-value">{{ editableData.trainingDays }}</span>
+            <button class="stepper-btn" (click)="increment('trainingDays', 1, 7)">+</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ⚕️ Health, Dietary Info & Budget (Editable) -->
+      <h3 class="section-title">
+        <span class="section-icon">⚕️</span> Health, Dietary Info &amp; Budget
+      </h3>
+      <div class="grid-3">
+
+        <div class="input-group">
+          <label>🥜 Allergies / Dietary restrictions</label>
+          <input class="data-input" type="text" [(ngModel)]="editableData.allergies" placeholder="none" />
+        </div>
+
+        <div class="input-group">
+          <label>🩺 Diseases / Conditions</label>
+          <input class="data-input" type="text" [(ngModel)]="editableData.chronicDiseases" placeholder="none" />
+        </div>
+
+        <div class="input-group">
+          <label>💰 Budget Level</label>
+          <select class="data-input" [(ngModel)]="editableData.budgetLevel">
+            <option value="low">low</option>
+            <option value="moderate">moderate</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- 📊 InBody Scan Data (Read-Only) -->
+      <h3 class="section-title">
+        <span class="section-icon">📊</span> InBody Scan Data
+        <span class="readonly-badge">Read Only</span>
+      </h3>
+      <div class="grid-3">
+
+        <div class="input-group">
+          <label>Height (cm)</label>
+          <div class="data-value">{{ inBodyData.height }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Weight (kg)</label>
+          <div class="data-value">{{ inBodyData.weight }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Body Fat %</label>
+          <div class="data-value">{{ inBodyData.bodyFatPercentage }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Muscle Mass (kg)</label>
+          <div class="data-value">{{ inBodyData.muscleMass }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Fat Mass (kg)</label>
+          <div class="data-value">{{ inBodyData.fatMass }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>BMR (kcal)</label>
+          <div class="data-value">{{ inBodyData.bmr }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>SMM (kg)</label>
+          <div class="data-value">{{ inBodyData.smm }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Visceral Fat Level</label>
+          <div class="data-value">{{ inBodyData.visceralFatLevel }}</div>
+        </div>
+
+        <div class="input-group">
+          <label>Total Body Water (L)</label>
+          <div class="data-value">{{ inBodyData.totalBodyWater }}</div>
+        </div>
+
+      </div>
+
+      <button class="btn-generate mt-4" (click)="generatePlan()" [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Go To Generate Plan Page 🚀' }}
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<ng-template #loadingTemplate>
+  <h2 style="text-align:center; margin-top:50px;">
+    ⏳ Loading InBody Data...
+  </h2>
+</ng-template>

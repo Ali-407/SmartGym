@@ -1,0 +1,286 @@
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-4 py-3">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center">
+      <div class="logo-icon-box d-flex align-items-center justify-content-center text-white fw-bold">AI</div>
+      <div class="fw-bold ms-2">Smart Gym AI</div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="dashNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link fw-bold active-link" routerLink="/user/dashboard" routerLinkActive="active-link">
+            Home
+          </a>
+        </li>
+
+        @if (hasPlan) {
+        <li class="nav-item">
+          <a class="nav-link text-secondary fw-bold" routerLink="/user/my-plan" routerLinkActive="active-link">
+            My Meal & My Training Plan
+          </a>
+        </li>
+        }
+
+        <li class="nav-item">
+          <a class="nav-link text-secondary fw-bold" routerLink="/user/gym-shop" routerLinkActive="active-link">
+            Shop
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-secondary fw-bold" routerLink="/user/in-body" routerLinkActive="active-link">
+            InBody-Tranning Plane
+          </a>
+        </li>
+
+        <li class="nav-item">
+
+          <!-- Profile Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link text-secondary fw-bold dropdown-toggle d-flex align-items-center gap-2" href="#"
+            data-bs-toggle="dropdown">
+            <img [src]="profileImageUrl" alt="avatar"
+              onerror="this.src='https://ui-avatars.com/api/?name=User&background=ff8a00&color=fff&size=32'"
+              style="width:32px; height:32px; border-radius:50%; object-fit:cover; border:2px solid #ff8a00;">
+            {{ userName || 'Profile' }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
+            <li>
+              <a class="dropdown-item py-2" style="cursor:pointer;" (click)="showProfileModal = true">
+                👤 My Profile
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item py-2" routerLink="/user/add-tokens">🪙 Add Tokens</a>
+            </li>
+            <li>
+              <a class="dropdown-item py-2" routerLink="/user/booking-machine">📅 Booking Tools</a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item py-2 text-danger" style="cursor:pointer;" (click)="authService.logout()">
+                🚪 Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container py-4">
+
+  <section class="mb-4">
+    <h2 class="fw-bold">Welcome, {{ userName }} 👋</h2>
+    <p class="text-secondary">Let's crush today's workout</p>
+  </section>
+
+  <!-- STATS -->
+  <section class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <div class="card gym-status-card border-0 shadow-sm rounded-4 p-4 h-100">
+        <span class="label-orange">GYM STATUS</span>
+        <h4 class="fw-bold text-success mt-2">Open Now</h4>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card token-card border-0 shadow-sm rounded-4 p-4 h-100">
+        <span class="label-orange">TOKEN LEFT</span>
+        <h4 class="fw-bold mt-2">{{ userTokens }}</h4>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100"
+        style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80') center/cover; cursor: pointer;"
+        routerLink="/user/gym-shop">
+        <span class="label-orange">GYM SHOP</span>
+        <h4 class="fw-bold text-white mt-2">Visit Store →</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI + COACH + TRAIN -->
+  <section class="row g-4 mb-4">
+
+    <div [ngClass]="hasPlan ? 'col-lg-6' : 'col-lg-4'">
+      <div class="card border-0 rounded-4 p-4 h-100 ai-coach-card text-white">
+        <h5 class="fw-bold">🤖 Ask AI Coach</h5>
+        <p style="color:#e0e0e0;">Instant workout tips and quick exercise guidance</p>
+        <button class="btn fw-semibold px-4 mt-auto" style="background:#ff8a00; color:#fff;" (click)="showChat = true">
+          Start AI Chat →
+        </button>
+      </div>
+    </div>
+
+    <div [ngClass]="hasPlan ? 'col-lg-6' : 'col-lg-4'">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+        <h5 class="fw-bold">🏋️ Your Coach</h5>
+        <p class="text-secondary">Message a certified coach for personalized guidance.</p>
+        <div class="d-flex gap-3 mt-auto">
+          <button class="btn fw-semibold px-4" style="background:#ff8a00; color:#fff;" (click)="showChat = true">Message Coach</button>
+          <button class="btn btn-light fw-semibold px-4">Quick Tip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- @if (!hasPlan) {
+    <div class="col-lg-4">
+      <div class="card border-0 rounded-4 p-4 h-100 train-ai-card text-white">
+        <h5 class="fw-bold">🧠 Train with AI</h5>
+        <p style="color:#e0e0e0;">Get a personalized AI training plan based on your InBody scan data</p>
+        <button class="btn fw-semibold px-4 mt-auto" style="background:#ff8a00; color:#fff;"
+          routerLink="/user/inBody-check">
+          Start Training →
+        </button>
+      </div>
+    </div>
+    } -->
+
+  </section>
+
+  @if (hasPlan) {
+  <section class="mb-4">
+    <app-my-plane [compact]="true" [currentDayIndex]="currentDayIndex"
+      (currentDayIndexChange)="currentDayIndex = $event">
+    </app-my-plane>
+  </section>
+  }
+
+</main>
+
+<!-- ✅ PROFILE MODAL -->
+@if (showProfileModal) {
+<div class="chat-overlay" (click)="showProfileModal = false"></div>
+<div class="profile-modal">
+
+  <div class="chat-header">
+    <div class="d-flex align-items-center gap-2">👤 <span>My Profile</span></div>
+    <button class="btn-close-chat" (click)="showProfileModal = false">✕</button>
+  </div>
+
+  <div class="profile-modal-body">
+
+    <!-- AVATAR -->
+    <div class="text-center mb-4">
+      <div class="avatar-wrapper">
+        <img [src]="profileImageUrl" alt="avatar" class="profile-avatar"
+          onerror="this.src='https://ui-avatars.com/api/?name=User&background=ff8a00&color=fff&size=90'">
+        <label for="imageUpload" class="avatar-edit-btn" title="Change photo">📷</label>
+        <input type="file" id="imageUpload" accept="image/*" style="display:none" (change)="onImageChange($event)">
+      </div>
+      <h5 class="fw-bold mt-3 mb-0">{{ userName }}</h5>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-card">
+      <div class="info-row align-items-center mb-2">
+        <span class="info-label">👤 Name</span>
+        <input type="text" class="form-control form-control-sm w-50" [(ngModel)]="userName">
+      </div>
+      <div class="info-row align-items-center mb-2">
+        <span class="info-label">📧 Email</span>
+        <input type="email" class="form-control form-control-sm w-50" [(ngModel)]="userEmail">
+      </div>
+      <div class="info-row align-items-center mb-2">
+        <span class="info-label">📱 Phone</span>
+        <input type="text" class="form-control form-control-sm w-50" [(ngModel)]="userPhone">
+      </div>
+      <div class="mt-3 text-end">
+        <button class="btn btn-sm fw-bold px-4" style="background:#ff8a00; color:#fff;" (click)="onUpdateProfile()">Save
+          Changes</button>
+      </div>
+    </div>
+
+    <!-- RESET PASSWORD -->
+    <div class="password-section">
+      <h6 class="fw-bold mb-3">🔑 Reset Password</h6>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()">
+
+        <div class="mb-2">
+          <div class="input-group">
+            <input [attr.type]="showNewPassword ? 'text' : 'password'" class="form-control" placeholder="New Password"
+              formControlName="newPassword">
+            <span class="input-group-text" style="cursor:pointer" (click)="toggleNewPassword()">
+              <i [class]="showNewPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </span>
+          </div>
+          @if (passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.errors?.['required']) {
+          <div class="text-danger small mt-1">Required</div>
+          }
+          @if (passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.errors?.['minlength']) {
+          <div class="text-danger small mt-1">Min 6 characters</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <div class="input-group">
+            <input [attr.type]="showConfirmPassword ? 'text' : 'password'" class="form-control"
+              placeholder="Confirm New Password" formControlName="confirmPassword">
+            <span class="input-group-text" style="cursor:pointer" (click)="toggleConfirmPassword()">
+              <i [class]="showConfirmPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </span>
+          </div>
+          @if (passwordForm.get('confirmPassword')?.touched &&
+          passwordForm.get('confirmPassword')?.errors?.['mismatch']) {
+          <div class="text-danger small mt-1">Passwords don't match</div>
+          }
+        </div>
+
+        @if (passwordSuccess) { <div class="alert alert-success small py-2">{{ passwordSuccess }}</div> }
+        @if (passwordError) { <div class="alert alert-danger small py-2">{{ passwordError }}</div> }
+
+        <button type="submit" class="btn w-100 fw-bold py-2" style="background:#ff8a00; color:#fff; border-radius:10px;"
+          [disabled]="passwordLoading">
+          {{ passwordLoading ? 'Saving...' : 'Change Password' }}
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+}
+
+<!-- CHAT MODAL -->
+@if (showChat) {
+<div class="chat-overlay" (click)="showChat = false"></div>
+<div class="chat-modal">
+  <div class="chat-header">
+    <div class="d-flex align-items-center gap-2">🏋️ <span>Your Coach</span></div>
+    <button class="btn-close-chat" (click)="showChat = false">✕</button>
+  </div>
+  <div class="chat-messages" #chatMessages>
+    <div class="chat-bubble assistant">Hey {{ userName }} 👋 How can I help you today?</div>
+    @for (msg of messages; track $index) {
+    <div class="chat-bubble" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant' || msg.role === 'coach'">
+      {{ msg.content }}
+    </div>
+    }
+    @if (isLoading) {
+    <div class="chat-bubble assistant">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+    }
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" placeholder="Type your message..." [(ngModel)]="userMessage" (keydown)="onEnter($event)"
+      [disabled]="isLoading" />
+    <button class="chat-send-btn" (click)="sendMessage()" [disabled]="isLoading || !userMessage.trim()">➤</button>
+  </div>
+</div>
+}

@@ -1,0 +1,178 @@
+<div class="container-fluid bg-signup d-flex align-items-center justify-content-center text-white">
+  <div class="row w-100 px-4 content-layer">
+
+    <div class="col-lg-5 mb-4">
+      <div class="card bg-dark bg-opacity-75 border-light shadow p-4 text-white">
+
+        <h3 class="text-center mb-4">Create Account</h3>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label>Username</label>
+            <input class="form-control" formControlName="username" placeholder="Enter your username">
+
+            @if (signupForm.get('username')?.touched && signupForm.get('username')?.invalid) {
+
+              @if (signupForm.get('username')?.errors?.['required']) {
+                <div class="text-danger small mt-1">Username is required</div>
+              }
+
+              @if (signupForm.get('username')?.errors?.['minlength']) {
+                <div class="text-danger small mt-1">Username must be at least 3 characters</div>
+              }
+
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label>Email Address</label>
+            <input class="form-control" formControlName="email" placeholder="Enter your email">
+
+            @if (signupForm.get('email')?.touched && signupForm.get('email')?.invalid) {
+
+              @if (signupForm.get('email')?.errors?.['required']) {
+                <div class="text-danger small mt-1">Email is required</div>
+              }
+
+              @if (signupForm.get('email')?.errors?.['email']) {
+                <div class="text-danger small mt-1">Enter a valid email</div>
+              }
+
+            }
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3">
+            <label>Phone Number</label>
+            <input class="form-control" formControlName="phone" placeholder="01xxxxxxxxx">
+
+            @if (signupForm.get('phone')?.touched && signupForm.get('phone')?.invalid) {
+
+              @if (signupForm.get('phone')?.errors?.['required']) {
+                <div class="text-danger small mt-1">Phone is required</div>
+              }
+
+              @if (signupForm.get('phone')?.errors?.['pattern']) {
+                <div class="text-danger small mt-1">Enter a valid Egyptian phone number</div>
+              }
+
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label>Password</label>
+
+            <div class="input-group">
+              <input
+                [attr.type]="showPassword ? 'text' : 'password'"
+                class="form-control"
+                formControlName="password"
+                placeholder="At least 6 characters"
+              >
+
+              <span
+                class="input-group-text border-start-0 text-white"
+                style="cursor: pointer; background-color: rgba(0,0,0,0.3);"
+                (click)="togglePassword()"
+              >
+                <i [class]="showPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+              </span>
+            </div>
+
+            @if (signupForm.get('password')?.touched && signupForm.get('password')?.invalid) {
+
+              @if (signupForm.get('password')?.errors?.['required']) {
+                <div class="text-danger small mt-1">Password is required</div>
+              }
+
+              @if (signupForm.get('password')?.errors?.['minlength']) {
+                <div class="text-danger small mt-1">Password must be at least 6 characters</div>
+              }
+
+            }
+
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label>Confirm Password</label>
+
+            <div class="input-group">
+              <input
+                [attr.type]="showRePassword ? 'text' : 'password'"
+                class="form-control"
+                formControlName="rePassword"
+                placeholder="Re-enter your password"
+              >
+
+              <span
+                class="input-group-text border-start-0 text-white"
+                style="cursor: pointer; background-color: rgba(0,0,0,0.3);"
+                (click)="toggleRePassword()"
+              >
+                <i [class]="showRePassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+              </span>
+            </div>
+
+            @if (signupForm.get('rePassword')?.touched && signupForm.get('rePassword')?.invalid) {
+
+              @if (signupForm.get('rePassword')?.errors?.['required']) {
+                <div class="text-danger small mt-1">Please confirm your password</div>
+              }
+
+              @if (signupForm.get('rePassword')?.errors?.['mismatch']) {
+                <div class="text-danger small mt-1">Passwords do not match</div>
+              }
+
+            }
+
+          </div>
+
+          <button type="submit" class="btn btn-warning w-100 fw-bold" [disabled]="loading">
+            {{ loading ? 'Creating Account...' : 'Sign Up' }}
+          </button>
+
+          @if (errorMsg) {
+            <div class="text-danger text-center mt-3">
+              {{ errorMsg }}
+            </div>
+          }
+
+          <div class="text-center mt-3">
+            <span class="text-light">Already have an account? </span>
+
+            <a
+              routerLink="/auth/login"
+              class="text-warning text-decoration-underline fw-bold"
+            >
+              Login
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    <div class="col-lg-7 d-flex flex-column justify-content-center text-center">
+
+      <h1 class="fw-bold fw display-5 py-1">
+        AI Agent Gym
+      </h1>
+
+      <p class="fs-5">
+        Your smart AI workout partner in real-time
+      </p>
+
+      <p class="fs-5 mb-2">
+        Analyzing your movements and guiding you to train better, safer, and stronger.
+      </p>
+
+    </div>
+
+  </div>
+</div>

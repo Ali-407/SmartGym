@@ -1,0 +1,147 @@
+<!-- NAVBAR -->
+<nav class="top-bar">
+  <div class="top-bar-left">
+    <span class="panel-label">ADMIN PANEL</span>
+    <h2 class="welcome-title">Welcome, {{ userName }} 👋</h2>
+  </div>
+  <div class="top-bar-right">
+    <div class="notif-badge" routerLink="/admin/token-analytics">
+      🪙 <span>{{ tokensUsedToday }}</span>
+    </div>
+
+    <!-- Profile Dropdown -->
+    <div class="menu-dropdown">
+      <button class="menu-btn" (click)="showMenu = !showMenu">☰</button>
+      @if (showMenu) {
+      <div class="menu-overlay" (click)="showMenu = false"></div>
+      <div class="menu-panel">
+        <h4 class="menu-title">Menu</h4>
+        <a class="menu-item" (click)="showMenu = false" style="cursor:pointer;">
+          <span class="menu-icon">👤</span> Profile
+        </a>
+        <a class="menu-item" routerLink="/admin/token-analytics" (click)="showMenu = false">
+          <span class="menu-icon">📊</span> Token Usage Analytics
+        </a>
+        <a class="menu-item" routerLink="/admin/customers" (click)="showMenu = false">
+          <span class="menu-icon">👥</span> Track Customers
+        </a>
+        <a class="menu-item logout" (click)="authService.logout()">
+          <span class="menu-icon">🚪</span> Logout
+        </a>
+      </div>
+      }
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="dashboard-main">
+
+  <!-- STATS ROW -->
+  <section class="stats-row">
+    <div class="stat-glass-card">
+      <div class="stat-icon stat-icon-gym">🏋️</div>
+      <div class="stat-content">
+        <span class="stat-label">Gym Status</span>
+        <span class="stat-value">Open Now</span>
+        <span class="stat-live">● Live</span>
+      </div>
+    </div>
+    <div class="stat-glass-card">
+      <div class="stat-icon stat-icon-crowd">👥</div>
+      <div class="stat-content">
+        <span class="stat-label">Crowd Level</span>
+        <span class="stat-value">Moderate</span>
+        <span class="stat-sub">Morning</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION CARDS GRID -->
+  <section class="action-grid">
+    <div class="action-card" routerLink="/user/booking-machine">
+      <div class="action-icon icon-orange">📅</div>
+      <h4 class="action-title">Booking Tools</h4>
+      <p class="action-desc">Reserve machines</p>
+      <span class="action-link">Tap to View ›</span>
+    </div>
+    <div class="action-card" (click)="showChat = true; selectedCustomerChat = null">
+      <div class="action-icon icon-blue">✨</div>
+      <h4 class="action-title">Training with AI</h4>
+      <p class="action-desc">Get your AI plan</p>
+      <span class="action-link">Tap to View ›</span>
+    </div>
+    <div class="action-card" (click)="showChat = true; selectedCustomerChat = null">
+      <div class="action-icon icon-green">💬</div>
+      <h4 class="action-title">Chat with Customer</h4>
+      <p class="action-desc">Manage clients</p>
+      <span class="action-link">Tap to View ›</span>
+    </div>
+    <div class="action-card" (click)="showChat = true; selectedCustomerChat = null">
+      <div class="action-icon icon-purple">🤖</div>
+      <h4 class="action-title">Ask AI Coach</h4>
+      <p class="action-desc">Instant tips</p>
+      <span class="action-link">Tap to View ›</span>
+    </div>
+  </section>
+
+  <!-- TRACK CUSTOMERS BANNER -->
+  <section class="track-banner" routerLink="/admin/customers">
+    <div class="track-left">
+      <div class="track-icon">👥</div>
+      <div>
+        <h4 class="track-title">Track Customers</h4>
+        <p class="track-desc">Follow & manage your clients</p>
+      </div>
+    </div>
+    <span class="track-arrow">›</span>
+  </section>
+
+</main>
+
+<!-- CHAT MODAL -->
+@if (showChat) {
+<div class="chat-overlay" (click)="showChat = false"></div>
+<div class="chat-modal">
+  <div class="chat-header">
+    <div class="d-flex align-items-center gap-2">
+      💬 <span>{{ selectedCustomerChat ? 'Chat with ' + selectedCustomerChat.name : 'Customer Chat' }}</span>
+    </div>
+    <button class="btn-close-chat" (click)="showChat = false">✕</button>
+  </div>
+
+  @if (!selectedCustomerChat) {
+  <div class="chat-customer-select">
+    <p class="text-muted-custom small mb-3">Select a customer to chat with:</p>
+    @for (customer of customers; track customer.id) {
+    <button class="customer-select-btn" (click)="openCustomerChat(customer)">
+      <span class="fw-bold">{{ customer.name }}</span>
+      <span class="text-muted-custom small">{{ customer.email }}</span>
+    </button>
+    }
+  </div>
+  } @else {
+  <div class="chat-messages" #chatMessages>
+    <div class="chat-bubble assistant">Hello! You're now chatting with {{ selectedCustomerChat.name }}. How can you help
+      them? 💪</div>
+    @for (msg of messages; track $index) {
+    <div class="chat-bubble" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+      {{ msg.content }}
+    </div>
+    }
+    @if (isLoading) {
+    <div class="chat-bubble assistant">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+    }
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" placeholder="Type your message..." [(ngModel)]="userMessage" (keydown)="onEnter($event)"
+      [disabled]="isLoading" />
+    <button class="chat-send-btn" (click)="sendMessage()" [disabled]="isLoading || !userMessage.trim()">➤</button>
+  </div>
+  }
+</div>
+}

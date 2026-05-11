@@ -1,0 +1,194 @@
+<div class="booking-page-container">
+  <!-- Background Overlay -->
+  <div class="page-overlay"></div>
+
+  <div class="content-wrapper">
+    <!-- Header Section -->
+    <header class="page-header">
+      <div class="header-main">
+        <h1 class="page-title">Reserve Equipment</h1>
+        <p class="page-subtitle">Skip the queue and book your favorite workout stations in advance.</p>
+      </div>
+
+      <div class="token-balance-card">
+        <div class="balance-info">
+          <div class="icon-wrap">🪙</div>
+          <div class="text-wrap">
+            <span class="label">Available Tokens</span>
+            <span class="count">{{ userTokens }}</span>
+          </div>
+        </div>
+        <button class="add-tokens-btn" (click)="goAddTokens()">
+          Add Tokens +
+        </button>
+      </div>
+    </header>
+
+    <!-- Machines Grid (2 Columns on Desktop) -->
+    <main class="machines-grid">
+      @for (machine of machines; track machine.name) {
+      <div class="machine-card-horizontal" 
+           (click)="openBooking(machine)">
+        <!-- Left: Image Section -->
+        <div class="card-image-section">
+          <img [src]="machine.image" [alt]="machine.name" class="machine-img" loading="lazy">
+          <div class="image-overlay"></div>
+          <div class="token-badge">
+            <span>{{ machine.tokenPerMinute }}</span>
+            <small>Tokens/Min</small>
+          </div>
+        </div>
+
+        <!-- Middle: Info Section -->
+        <div class="card-content-section">
+          <div class="content-header">
+            <h3 class="machine-name">{{ machine.name }}</h3>
+          </div>
+          <p class="machine-description">{{ machine.description }}</p>
+        </div>
+
+        <!-- Right: Side Action Bar -->
+        <div class="card-action-section">
+          <button class="book-now-btn">
+            <span>BOOK NOW</span>
+            <i class="arrow-icon">→</i>
+          </button>
+        </div>
+      </div>
+      }
+    </main>
+
+    <!-- My Bookings Section -->
+    @if (myBookings.length > 0) {
+    <section class="my-bookings-container">
+      <div class="section-header">
+        <h2 class="section-title">My Reservations</h2>
+        <div class="booking-count">{{ myBookings.length }}</div>
+      </div>
+
+      <div class="bookings-grid">
+        @for (booking of myBookings; track $index) {
+        <div class="booking-mini-card">
+          <div class="mini-card-img">
+            <img [src]="booking.machine.image" [alt]="booking.machine.name">
+          </div>
+          <div class="mini-card-info">
+            <h4 class="mini-machine-name">{{ booking.machine.name }}</h4>
+            <div class="mini-meta">
+              <span>📅 {{ booking.date }}</span>
+              <span>⏰ {{ booking.time }}</span>
+            </div>
+          </div>
+          <div class="mini-card-cost">-{{ booking.totalTokens }}</div>
+          <button class="mini-cancel-btn" (click)="cancelBooking($index); $event.stopPropagation()"
+            aria-label="Cancel booking">
+            ✕
+          </button>
+        </div>
+        }
+      </div>
+    </section>
+    }
+  </div>
+
+  <!-- Booking Modal -->
+  @if (showModal && selectedMachine) {
+  <div class="modal-backdrop" (click)="closeModal()" @fadeIn>
+    <div class="premium-modal" (click)="$event.stopPropagation()" @popIn>
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-img-preview">
+            <img [src]="selectedMachine.image" [alt]="selectedMachine.name">
+          </div>
+          <div class="modal-text">
+            <h3>{{ selectedMachine.name }}</h3>
+            <span class="rate-badge">{{ selectedMachine.tokenPerMinute }} Tokens per minute</span>
+          </div>
+        </div>
+        <button class="close-modal-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="selection-grid">
+          <div class="input-group">
+            <label>Select Date</label>
+            <div class="input-wrapper">
+              <input type="date" [(ngModel)]="selectedDate" [min]="minDate" (change)="onDateChange()">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Start Time</label>
+            <div class="input-wrapper">
+              <input type="time" [(ngModel)]="selectedTime">
+            </div>
+          </div>
+        </div>
+
+        <!-- TIME BAR -->
+
+        <div class="input-group full-width">
+          <label>End Time</label>
+          <div class="input-wrapper">
+            <input type="time" [(ngModel)]="selectedEndTime">
+          </div>
+          @if (selectedTime && selectedEndTime) {
+            <p class="mt-2 small fw-bold" [style.color]="isDurationValid ? '#4ade80' : '#ff6060'">
+              ⏱️ Duration: {{ durationMinutes }} min 
+              @if (!isDurationValid) { (Min 5 minutes required) }
+            </p>
+          }
+        </div>
+
+        <!-- Summary -->
+        <div class="booking-summary" [class.insufficient]="!hasEnoughTokens">
+          <div class="summary-item">
+            <span class="sum-label">Estimated Cost:</span>
+            <span class="sum-value">{{ estimatedCost }} Tokens</span>
+          </div>
+          @if (!hasEnoughTokens) {
+            <p class="insufficient-text">Insufficient balance for this booking</p>
+          }
+        </div>
+
+        <!-- Error Message -->
+        @if (errorMessage) {
+          <div class="error-banner">{{ errorMessage }}</div>
+        }
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        @if (hasEnoughTokens) {
+          <button class="action-btn primary" [disabled]="!selectedDate || !selectedTime || !selectedEndTime || !isDurationValid || isBooking" (click)="confirmBooking()">
+            @if (isBooking) { Booking... } @else { Confirm Reservation }
+          </button>
+        } @else {
+          <button class="action-btn primary" (click)="goAddTokens()">
+            Get More Tokens
+          </button>
+        }
+        <button class="action-btn secondary mt-3" (click)="closeModal()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Success Toast -->
+  @if (showSuccess) {
+  <div class="premium-toast" @toastSlideIn>
+    <div class="toast-content">
+      <span class="toast-icon">✅</span>
+      <div>
+        <span class="toast-msg">Booking Confirmed!</span>
+        @if (lastBookingSummary) {
+          <span class="toast-sub">{{ lastBookingSummary.machineName }} · {{ formatDateTime(lastBookingSummary.from) }} → {{ formatDateTime(lastBookingSummary.to) }} · {{ lastBookingSummary.totalTokens }} Tokens</span>
+        }
+      </div>
+    </div>
+  </div>
+  }
+</div>

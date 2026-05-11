@@ -1,0 +1,74 @@
+<div class="page-bg">
+  <div class="bg-overlay"></div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      ← Back
+    </button>
+    <h1 class="page-title">Add Tokens</h1>
+  </div>
+
+  <!-- Content -->
+  <div class="store-content">
+    
+    <!-- Token Balance -->
+    <div class="balance-card">
+      <span class="balance-label">Current Balance</span>
+      <div class="balance-amount">
+        <span class="token-icon">🪙</span>
+        <span class="count">{{ userTokens }}</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Token Packages</h2>
+    
+    <!-- Packages List -->
+    <div class="packages-grid">
+      @for (pkg of packages; track pkg.amount) {
+        <div class="package-card" [class.popular]="pkg.popular">
+          @if (pkg.popular) {
+            <div class="popular-badge">Best Value</div>
+          }
+          
+          <div class="pkg-amount">
+            <span class="token-icon">🪙</span>
+            <span class="count">{{ pkg.amount }}</span>
+          </div>
+          <span class="pkg-label">Tokens</span>
+          
+          <button class="buy-btn" (click)="buyTokens(pkg)" [disabled]="isProcessing">
+            {{ isProcessing ? 'Processing...' : pkg.price + ' EGP' }}
+          </button>
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <!-- History Section -->
+  @if (history.length > 0) {
+    <div class="store-content" style="padding-top: 0;">
+      <h2 class="section-title">Transaction History</h2>
+      <div class="history-list">
+        @for (item of history; track $index) {
+          <div class="history-item">
+            <div class="history-info">
+              <span class="history-amount">🪙 +{{ item.amount }} Tokens</span>
+              <span class="history-date">{{ (item.created_at || item.updated_at) | date:'MMM d, y, h:mm a' }}</span>
+            </div>
+            <span class="history-status">Success</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Success Toast --> 
+  @if (showSuccess) {
+    <div class="success-toast">
+      ✅ Successfully added {{ purchasedAmount }} tokens!
+    </div>
+  }
+
+</div>

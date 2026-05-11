@@ -1,0 +1,109 @@
+<div class="shop-container">
+  <!-- Header Section -->
+  <header class="shop-header">
+    <div class="header-content">
+      <div class="title-group">
+        <h1 class="page-title">Gym Store</h1>
+        <p class="page-subtitle">Premium Gear & Supplements</p>
+      </div>
+      
+      <div class="header-actions">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" 
+                 [(ngModel)]="searchQuery" 
+                 (input)="filterProducts()" 
+                 placeholder="Search products...">
+        </div>
+        
+        <button class="cart-trigger" (click)="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Section -->
+  <div class="categories-bar">
+    <button *ngFor="let cat of categories" 
+            [class.active]="selectedCategory === cat"
+            (click)="selectedCategory = cat; filterProducts()">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Products Grid -->
+  <main class="products-grid">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+      <div class="product-img-wrap">
+        <img [src]="product.image" [alt]="product.name">
+        <div class="category-tag">{{ product.category }}</div>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-desc">{{ product.description }}</p>
+        
+        <div class="product-footer">
+          <span class="product-price">{{ product.price | currency:'EGP ':'symbol':'1.0-0' }}</span>
+          <button class="add-to-cart-btn" (click)="addToCart(product)">
+            <i class="fas fa-plus"></i>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredProducts.length === 0">
+    <div class="empty-icon">🛒</div>
+    <h2>No products found</h2>
+    <p>Try searching for something else or change the category.</p>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" *ngIf="showCart" (click)="toggleCart()"></div>
+  <aside class="cart-sidebar" *ngIf="showCart" @slideIn>
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" (click)="toggleCart()">&times;</button>
+    </div>
+
+    <div class="cart-items" *ngIf="cart.length > 0; else emptyCart">
+      <div class="cart-item" *ngFor="let item of cart">
+        <div class="item-img">
+          <img [src]="item.image" [alt]="item.name">
+        </div>
+        <div class="item-details">
+          <div class="item-name">{{ item.name }}</div>
+          <div class="item-price">{{ item.price | currency:'EGP ':'symbol':'1.0-0' }}</div>
+          <div class="item-controls">
+            <button (click)="removeFromCart(item.id)">-</button>
+            <span class="qty">{{ item.quantity }}</span>
+            <button (click)="addToCart(item)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <div class="empty-cart-view">
+        <i class="fas fa-shopping-basket"></i>
+        <p>Your cart is empty</p>
+        <button class="shop-now-btn" (click)="toggleCart()">Shop Now</button>
+      </div>
+    </ng-template>
+
+    <div class="cart-footer" *ngIf="cart.length > 0">
+      <div class="total-row">
+        <span>Total Amount</span>
+        <span class="total-price">{{ cartTotal | currency:'EGP ':'symbol':'1.0-0' }}</span>
+      </div>
+      <button class="checkout-btn" (click)="checkout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+</div>

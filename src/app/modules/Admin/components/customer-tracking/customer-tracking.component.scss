@@ -1,0 +1,108 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+    url('/Images/WhatsApp Image 2026-04-20 at 9.25.26 PM.jpeg') center/50% no-repeat fixed;
+  background-color: #0a0a0f;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+}
+
+// ===== Glass Mixin =====
+@mixin glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+// ===== Top Bar & Badges =====
+.bg-dark-glass {
+  @include glass;
+}
+
+.badge-role {
+  background: #ff8a00; color: #000; font-size: 10px; font-weight: 900;
+  padding: 2px 8px; border-radius: 6px; letter-spacing: 1px;
+}
+.active-link { color: #ff8a00 !important; font-weight: 700; }
+
+.form-control-dark, .form-select-dark {
+  background-color: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff; border-radius: 10px; padding: 12px 16px;
+  &:focus { background-color: rgba(255,255,255,0.1); border-color: #ff8a00; color: #fff; box-shadow: none; }
+}
+
+.status-badge {
+  padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
+}
+.status-on-track { background: rgba(76, 175, 80, 0.15); color: #4caf50; }
+.status-off-track { background: rgba(255, 152, 0, 0.15); color: #ff9800; }
+.status-no-data { background: rgba(244, 67, 54, 0.15); color: #f44336; }
+.membership-badge { background: rgba(255, 138, 0, 0.15); color: #ff8a00; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+
+// ===== USERS LIST =====
+.user-card {
+  @include glass;
+  padding: 20px; cursor: pointer; transition: 0.3s;
+  display: flex; flex-direction: column; justify-content: space-between;
+  height: 100%;
+  &:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-color: rgba(255,138,0,0.4); }
+}
+
+.user-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+
+.avatar-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a00, #ffc371);
+  color: #000; font-weight: 900; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.alert-box {
+  background: rgba(255, 152, 0, 0.15); border: 1px solid rgba(255, 152, 0, 0.3);
+  color: #ff9800; font-size: 12px; font-weight: 600; padding: 10px; border-radius: 8px;
+}
+
+
+// ===== DETAIL VIEW =====
+.btn-back {
+  color: #a0a0a0; padding: 0; display: flex; align-items: center; gap: 8px;
+  font-weight: 600; transition: 0.2s;
+  &:hover { color: #fff; }
+}
+
+.detail-card {
+  @include glass;
+  padding: 30px;
+}
+
+.profile-card { background: linear-gradient(180deg, rgba(30,30,35,0.8), rgba(20,20,25,0.8)); }
+.avatar-circle-large {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a00, #ffc371);
+  color: #000; font-weight: 900; font-size: 36px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.alert-card { background: rgba(255, 152, 0, 0.05); border-color: rgba(255, 152, 0, 0.2); }
+.success-card { background: rgba(76, 175, 80, 0.05); border-color: rgba(76, 175, 80, 0.2); }
+
+.stat-box {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 16px;
+}
+.stat-icon { font-size: 28px; }
+.stat-label { display: block; font-size: 12px; color: #a0a0a0; margin-bottom: 4px; }
+.stat-value { display: block; font-size: 22px; font-weight: 800; }
+
+.goal-box {
+  background: rgba(255,255,255,0.03); border-radius: 12px; padding: 20px;
+}
+.text-orange { color: #ff8a00; }
+.bg-orange { background-color: #ff8a00; }
